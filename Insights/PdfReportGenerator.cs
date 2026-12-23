@@ -1,16 +1,17 @@
+﻿using System.Globalization;
+using Insights.Models;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
-using Insights.Models;
 
 namespace Insights;
 
-public class PdfReportGenerator
+public static class PdfReportGenerator
 {
     public static void GeneratePdfReport(PortfolioInsights insights, string outputPath)
     {
         QuestPDF.Settings.License = LicenseType.Community;
-        
+
         Document.Create(container =>
         {
             container.Page(page =>
@@ -56,7 +57,7 @@ public class PdfReportGenerator
         container.Background(Colors.Grey.Lighten3).Padding(10).Column(column =>
         {
             column.Spacing(5);
-            
+
             column.Item().Text("Kontoinformationen").SemiBold().FontSize(14);
             column.Item().Text($"Kontoinhaber: {insights.AccountHolder}");
             column.Item().Text($"IBAN: {insights.AccountNumber}");
@@ -69,7 +70,7 @@ public class PdfReportGenerator
         container.Column(column =>
         {
             column.Spacing(10);
-            
+
             column.Item().Text("Dividenden-Übersicht").SemiBold().FontSize(14);
 
             // Group securities with dividends by currency
@@ -85,7 +86,7 @@ public class PdfReportGenerator
 
                 // Currency section header
                 column.Item().PaddingTop(15).Text($"Dividenden in {currency}").SemiBold().FontSize(12);
-                
+
                 column.Item().Table(table =>
                 {
                     table.ColumnsDefinition(columns =>
@@ -112,7 +113,7 @@ public class PdfReportGenerator
                     {
                         table.Cell().Element(CellStyle).Text(security.Isin).FontSize(8);
                         table.Cell().Element(CellStyle).Text(security.SecurityName);
-                        table.Cell().Element(CellStyle).AlignRight().Text(security.DividendTransactions.ToString());
+                        table.Cell().Element(CellStyle).AlignRight().Text(security.DividendTransactions.ToString(CultureInfo.CurrentCulture));
                         table.Cell().Element(CellStyle).AlignRight().Text($"{security.TotalDividends:N2}");
                         table.Cell().Element(CellStyle).AlignRight().Text($"{security.TotalTaxes:N2}");
                     }
@@ -121,7 +122,7 @@ public class PdfReportGenerator
                     var totalDividends = securities.Sum(s => s.TotalDividends);
                     var totalTaxes = securities.Sum(s => s.TotalTaxes);
                     table.Cell().ColumnSpan(2).Element(CellStyle).Text($"Gesamt {currency}").SemiBold();
-                    table.Cell().Element(CellStyle).Text("");
+                    table.Cell().Element(CellStyle).Text(string.Empty);
                     table.Cell().Element(CellStyle).AlignRight().Text($"{totalDividends:N2}").SemiBold();
                     table.Cell().Element(CellStyle).AlignRight().Text($"{totalTaxes:N2}").SemiBold();
                 });
@@ -129,8 +130,5 @@ public class PdfReportGenerator
         });
     }
 
-    private static IContainer CellStyle(IContainer container)
-    {
-        return container.BorderBottom(1).BorderColor(Colors.Grey.Lighten2).PaddingVertical(5);
-    }
+    private static IContainer CellStyle(IContainer container) => container.BorderBottom(1).BorderColor(Colors.Grey.Lighten2).PaddingVertical(5);
 }

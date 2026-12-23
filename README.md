@@ -20,7 +20,7 @@ This tool helps you prepare your tax filing by:
 
 ## Requirements
 
-- .NET 10.0 SDK
+- .NET 11.0 SDK
 - Swissquote PDF bank statements (Kontoauszug)
 
 ## Installation
@@ -81,6 +81,9 @@ swissquote-analyzer/
 │   ├── InsightsGenerator.cs    # Analytics engine
 │   ├── PdfReportGenerator.cs   # QuestPDF report builder
 │   └── Models/                 # Data models
+├── Directory.Build.props        # Shared build settings, warnings as errors
+├── Directory.Packages.props     # Central package versions
+├── Swissquote.Analyzer.slnx     # Solution
 └── README.md
 ```
 
@@ -133,9 +136,11 @@ Dividends without ISINs are mapped by:
 
 ## Dependencies
 
-- **UglyToad.PdfPig** (0.1.9): PDF text extraction with positioning
-- **QuestPDF** (2024.12.3): PDF report generation
-- **System.CommandLine** (2.0.1): CLI framework
+Versions are managed in [Directory.Packages.props](Directory.Packages.props).
+
+- **UglyToad.PdfPig**: PDF text extraction with positioning
+- **QuestPDF**: PDF report generation
+- **System.CommandLine**: CLI framework
 
 ## Examples
 
@@ -165,8 +170,8 @@ Dividends:
   Total dividends: 2,132.38
 
 Fees & Taxes:
-  Total commissions: 191,044.00
-  Total taxes: 64,251.00
+  Total commissions: 1,910.44
+  Total taxes: 642.51
 
 Transaction types:
   Kauf: 72

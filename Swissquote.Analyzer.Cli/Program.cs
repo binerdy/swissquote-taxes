@@ -2,17 +2,9 @@
 using Extractor;
 using Insights;
 
-namespace Swissquote.Analyzer.Cli;
+var rootCommand = new RootCommand("Swissquote Kontoauszug Analyzer - Extract bank statements from PDF to JSON");
 
-class Program
-{
-    static async Task<int> Main(string[] args)
-    {
-        var rootCommand = new RootCommand("Swissquote Kontoauszug Analyzer - Extract bank statements from PDF to JSON");
+rootCommand.Subcommands.Add(new ExtractCommand());
+rootCommand.Subcommands.Add(new InsightsCommand());
 
-        rootCommand.Subcommands.Add(new ExtractCommand());
-        rootCommand.Subcommands.Add(new InsightsCommand());
-
-        return await rootCommand.Parse(args).InvokeAsync();
-    }
-}
+return await rootCommand.Parse(args).InvokeAsync();

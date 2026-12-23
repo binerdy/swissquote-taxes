@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/SolutionItems/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+    <File Path="stylecop.json" />
+  </Folder>
+  <Project Path="Extractor/Extractor.csproj" />
+  <Project Path="Insights/Insights.csproj" />
+  <Project Path="Swissquote.Analyzer.Cli/Swissquote.Analyzer.Cli.csproj" />
+</Solution>

@@ -1,4 +1,4 @@
-namespace Insights.Models;
+﻿namespace Insights.Models;
 
 public record SecurityInsights
 {
@@ -15,18 +15,5 @@ public record SecurityInsights
     public decimal TotalCommissions { get; set; }
     public decimal TotalTaxes { get; set; }
     public string Currency { get; set; } = string.Empty;
-    public List<DateTime> TransactionDates { get; set; } = new();
-}
-
-public record PortfolioInsights
-{
-    public string AccountNumber { get; set; } = string.Empty;
-    public string AccountHolder { get; set; } = string.Empty;
-    public DateTime PeriodStart { get; set; }
-    public DateTime PeriodEnd { get; set; }
-    public List<SecurityInsights> Securities { get; set; } = new();
-    public Dictionary<string, int> TransactionsByType { get; set; } = new();
-    public Dictionary<string, decimal> AmountByCurrency { get; set; } = new();
-    public decimal TotalCommissions { get; set; }
-    public decimal TotalTaxes { get; set; }
+    public IList<DateTime> TransactionDates { get; init; } = [];
 }
